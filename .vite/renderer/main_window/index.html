@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot TikTok Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-COpp_Gxz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLsZhYKK.css">
+</head>
+<body>
+  <!-- ═══ BACKGROUND PARTICLES ═══ -->
+  <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+  <!-- ═══ TOP BAR ═══ -->
+  <header id="topBar" class="top-bar">
+    <div class="top-bar__left">
+      <button id="btnSettings" class="btn-icon" title="Pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Pengaturan</span>
+      </button>
+      <button id="btnResetAll" class="btn-icon btn-icon--danger" title="Reset Semua Aktivitas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span>Reset</span>
+      </button>
+      <button id="btnToggleLog" class="btn-icon" title="Toggle Event Log">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span>Log</span>
+      </button>
+    </div>
+    <div class="top-bar__center">
+      <div id="connectionStatus" class="connection-badge disconnected">
+        <span class="connection-dot"></span>
+        <span id="connectionText">Belum Terhubung</span>
+      </div>
+    </div>
+    <div class="top-bar__right">
+      <div class="tts-toggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <span>TTS</span>
+        <label class="switch" id="ttsToggle">
+          <input type="checkbox" checked />
+          <span class="switch__slider"></span>
+        </label>
+      </div>
+
+      <div class="top-bar-item">
+        <button id="btnToggleWidget" class="btn-icon" title="Toggle Widget Mode (Transparent)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+          <span>Widget</span>
+        </button>
+      </div>
+
+      <div class="top-bar-separator"></div>
+
+      <div class="window-controls">
+        <button id="btnMinimize" class="window-control-btn" title="Minimize">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10v1H0z" fill="currentColor"/></svg>
+        </button>
+        <button id="btnMaximize" class="window-control-btn" title="Maximize">
+          <svg id="svgMaximize" width="10" height="10" viewBox="0 0 10 10"><path d="M0 0v10h10V0H0zm9 9H1V1h8v8z" fill="currentColor"/></svg>
+          <svg id="svgRestore" width="10" height="10" viewBox="0 0 10 10" style="display:none;"><path d="M2.1 0v2H0v8.1h8.2v-2h2V0H2.1zm5.1 9.1H1V3h6.2v6.1zm2-2h-1V2.1H3.1v-1h6.1v6z" fill="currentColor"/></svg>
+        </button>
+        <button id="btnClose" class="window-control-btn btn-close" title="Close">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l5 5-5 5h1l5-5 5 5h1l-5-5 5-5h-1l-5 5-5-5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main id="mainContent" class="main-content">
+    <!-- LIVE VIEW CONTAINER (TikTok Mobile Style) -->
+    <div class="live-container">
+      <!-- BACKGROUND: Avatar -->
+      <section id="avatarPanel" class="avatar-panel">
+        <div class="avatar-view">
+          <video id="avatarVideo" class="avatar-video hidden" loop muted playsinline></video>
+          <img id="avatarImage" class="avatar-image hidden" />
+          <div id="avatarPlaceholder" class="avatar-placeholder">
+            <div class="avatar-placeholder__icon">🎭</div>
+            <p>Upload avatar di Pengaturan</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOREGROUND: Tarot & Overlays -->
+      <section id="tarotPanel" class="tarot-panel">
+        <div class="tarot-header">
+          <h1 class="tarot-title">Tarot Prediction</h1>
+        </div>
+
+        <!-- Align profile directly above slot 1 -->
+        <div class="tarot-spread-overlays">
+          <div class="tarot-overlay-slot">
+            <div id="currentUserCard" class="current-user-card">
+              <div class="current-user-card__avatar">
+                <div class="current-user-card__placeholder">?</div>
+                <img id="currentUserPhoto" src="" alt="" style="display:none" />
+              </div>
+              <div class="current-user-card__info">
+                <span id="currentUserName" class="current-user-card__name">Menunggu...</span>
+              </div>
+            </div>
+          </div>
+          <div class="tarot-overlay-slot"></div>
+          <div class="tarot-overlay-slot"></div>
+          <div class="tarot-overlay-slot"></div>
+        </div>
+
+        <div class="tarot-spread">
+          <!-- Card Slot 1 -->
+          <div class="tarot-card-slot">
+            <div id="priceCard1" class="tarot-card-price"></div>
+            <div id="tarotCard1" class="tarot-card">
+              <div class="tarot-card__inner">
+                <div class="tarot-card__front">
+                  <div class="card-back-design">
+                    <div class="card-back-pattern"></div>
+                  </div>
+                </div>
+                <div class="tarot-card__back">
+                  <img class="card-image" src="" alt="" />
+                  <span class="card-name">...</span>
+                </div>
+              </div>
+            </div>
+            <div id="frontLabelCard1" class="card-front-label"></div>
+          </div>
+
+          <!-- Card Slot 2 -->
+          <div class="tarot-card-slot">
+            <div id="priceCard2" class="tarot-card-price"></div>
+            <div id="tarotCard2" class="tarot-card">
+              <div class="tarot-card__inner">
+                <div class="tarot-card__front">
+                  <div class="card-back-design">
+                    <div class="card-back-pattern"></div>
+                  </div>
+                </div>
+                <div class="tarot-card__back">
+                  <img class="card-image" src="" alt="" />
+                  <span class="card-name">...</span>
+                </div>
+              </div>
+            </div>
+            <div id="frontLabelCard2" class="card-front-label"></div>
+          </div>
+
+          <!-- Card Slot 3 -->
+          <div class="tarot-card-slot">
+            <div id="priceCard3" class="tarot-card-price"></div>
+            <div id="tarotCard3" class="tarot-card">
+              <div class="tarot-card__inner">
+                <div class="tarot-card__front">
+                  <div class="card-back-design">
+                    <div class="card-back-pattern"></div>
+                  </div>
+                </div>
+                <div class="tarot-card__back">
+                  <img class="card-image" src="" alt="" />
+                  <span class="card-name">...</span>
+                </div>
+              </div>
+            </div>
+            <div id="frontLabelCard3" class="card-front-label"></div>
+          </div>
+
+          <!-- Card Slot 4 -->
+          <div class="tarot-card-slot">
+            <div id="priceCard4" class="tarot-card-price"></div>
+            <div id="tarotCard4" class="tarot-card">
+              <div class="tarot-card__inner">
+                <div class="tarot-card__front">
+                  <div class="card-back-design">
+                    <div class="card-back-pattern"></div>
+                  </div>
+                </div>
+                <div class="tarot-card__back">
+                  <img class="card-image" src="" alt="" />
+                  <span class="card-name">...</span>
+                </div>
+              </div>
+            </div>
+            <div id="frontLabelCard4" class="card-front-label"></div>
+          </div>
+        </div>
+
+        <!-- Overlays -->
+        <div class="live-overlays">
+
+          <!-- Reading Progress -->
+          <div id="readingProgress" class="reading-progress hidden">
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-bar__fill"></div>
+            </div>
+            <span id="progressText" class="progress-text">Kartu 0/4</span>
+          </div>
+
+          <!-- Tarot Visual Queue -->
+          <div id="interactionQueue" class="interaction-queue queue-position-bottom-right hidden">
+            <div class="iq-header" style="background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 0.8rem; margin-bottom: 4px; text-align: center; border: 1px solid var(--accent-gold);">
+              📋 Antrian: <span id="queueCount" class="text-gold">0</span>
+            </div>
+            <div id="iqList" style="display:flex; flex-direction:column; gap: var(--queue-gap, 10px);"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ═══ ALERT SYSTEM ═══ -->
+      <div id="alertContainer" class="alert-container"></div>
+
+      <!-- ═══ JOIN / LIKE POPUP ═══ -->
+      <div id="joinLikePopup" class="join-like-popup">
+        <div class="join-like-popup__avatar">
+          <div class="join-like-popup__placeholder">?</div>
+          <img id="joinLikePhoto" src="" alt="" referrerpolicy="no-referrer" style="display:none;" />
+        </div>
+        <div id="joinLikeName" class="join-like-popup__name">Menunggu...</div>
+      </div>
+
+      <!-- ═══ MARQUEE CONTAINER ═══ -->
+      <div id="marqueeContainer" class="marquee-container hidden">
+        <div class="marquee-content" id="marqueeContent"></div>
+      </div>
+    </div>
+
+
+    <!-- RIGHT PANEL: Event Log -->
+    <section id="sidebarPanel" class="panel sidebar-panel hidden">
+
+      <div class="panel__header">
+        <h2 class="panel__title">📋 Event Log</h2>
+        <button id="btnClearLog" class="btn-icon-sm" title="Bersihkan Log">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+        </button>
+      </div>
+      <div id="eventLog" class="event-log">
+        <div class="event-log__empty">
+          <span>🌙</span>
+          <p>Belum ada event. Connect ke TikTok Live untuk memulai.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ BOTTOM BAR ═══ -->
+  <footer id="bottomBar" class="bottom-bar">
+    <div class="bottom-bar__left">
+      <span id="readingStatus">🌙 Siap untuk sesi tarot</span>
+    </div>
+    <div class="bottom-bar__center">
+      <span id="cardsRevealed">Kartu: 0/4</span>
+    </div>
+    <div class="bottom-bar__right">
+      <span id="queueStatus">Antrian: 0</span>
+    </div>
+  </footer>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 class="modal__title">⚙️ Pengaturan</h2>
+        <button id="btnCloseSettings" class="btn-icon-sm modal__close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Settings Tabs -->
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="connection">🔌 Koneksi</button>
+        <button class="settings-tab" data-tab="avatar">🎭 Avatar</button>
+        <button class="settings-tab" data-tab="tts">🔊 TTS</button>
+        <button class="settings-tab" data-tab="theme">🎨 Tema</button>
+        <button class="settings-tab" data-tab="visual">🖼️ Visual</button>
+        <button class="settings-tab" data-tab="cards">🃏 Kartu</button>
+        <button class="settings-tab" data-tab="templates">📝 Template</button>
+        <button class="settings-tab" data-tab="interactions">🃏 Buka Kartu</button>
+        <button class="settings-tab" data-tab="custom_interactions">🔌 Interaksi</button>
+        <button class="settings-tab" data-tab="alert_settings">🔔 Alert Settings</button>
+        <button class="settings-tab" data-tab="sounds">🔔 Suara</button>
+      </div>
+
+      <!-- Settings Tab Content -->
+      <div class="settings-body">
+        <!-- Connection Tab -->
+        <div class="settings-pane active" id="pane-connection">
+          <div class="form-group">
+            <label class="form-label">Username TikTok</label>
+            <div class="input-group">
+              <span class="input-prefix">@</span>
+              <input type="text" id="tiktokUsername" class="form-input" placeholder="username_tiktok" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="btnConnect" class="btn btn--primary">
+              <span class="btn__icon">🔌</span> Connect
+            </button>
+            <button id="btnDisconnect" class="btn btn--danger hidden">
+              <span class="btn__icon">⛔</span> Disconnect
+            </button>
+          </div>
+          <div id="connectionInfo" class="info-box hidden">
+            <p>Status: <span id="connStatusText">-</span></p>
+            <p>Room ID: <span id="connRoomId">-</span></p>
+          </div>
+        </div>
+
+        <!-- Avatar Tab -->
+        <div class="settings-pane" id="pane-avatar">
+          <div class="form-group">
+            <label class="form-label">Upload Video Avatar</label>
+            <button id="btnUploadAvatar" class="btn btn--outline">
+              📁 Pilih Video
+            </button>
+          </div>
+          <div id="avatarList" class="crud-list">
+            <div class="crud-list__empty">Belum ada avatar. Upload video avatar pertamamu.</div>
+          </div>
+        </div>
+
+        <!-- TTS Tab -->
+        <div class="settings-pane" id="pane-tts">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label class="form-label">Jenis Suara (Tone)</label>
+              <select id="ttsVoiceType" class="form-input">
+                <option value="female">Perempuan (Default)</option>
+                <option value="male">Laki-laki</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pilih Suara Spesifik (Installed Voices)</label>
+              <select id="ttsVoiceSelect" class="form-input">
+                <option value="">-- Auto Detect --</option>
+              </select>
+              <small class="form-help">Pilih secara manual jika suara tone tidak sesuai.</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kecepatan: <span id="ttsSpeedVal">1.0</span></label>
+            <input type="range" id="ttsSpeed" class="form-range" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pitch: <span id="ttsPitchVal">1.0</span></label>
+            <input type="range" id="ttsPitch" class="form-range" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Volume: <span id="ttsVolumeVal">1.0</span></label>
+            <input type="range" id="ttsVolume" class="form-range" min="0" max="1" step="0.1" value="1" />
+          </div>
+          <div class="form-actions">
+            <button id="btnTestTts" class="btn btn--outline">🔊 Test Suara</button>
+            <button id="btnResetTts" class="btn btn--outline">🔄 Reset Engine</button>
+            <button id="btnSaveTts" class="btn btn--primary">💾 Simpan TTS</button>
+          </div>
+        </div>
+
+
+        <!-- Theme Tab -->
+        <div class="settings-pane" id="pane-theme">
+          <p class="form-hint mb-2">Ubah nama untuk 4 slot kartu tarot Anda. Isi dengan emoji jika perlu.</p>
+          <div class="form-group">
+            <label class="form-label">Slot 1 (Internal: Percintaan)</label>
+            <input type="text" id="themeLabel1" class="form-input" placeholder="💕 Percintaan" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slot 2 (Internal: Perasaan)</label>
+            <input type="text" id="themeLabel2" class="form-input" placeholder="❤️ Perasaan Dia" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slot 3 (Internal: Hambatan)</label>
+            <input type="text" id="themeLabel3" class="form-input" placeholder="⚡ Hambatan" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slot 4 (Internal: Jodoh)</label>
+            <input type="text" id="themeLabel4" class="form-input" placeholder="💑 Potensi Jodoh" />
+          </div>
+          <button id="btnSaveTheme" class="btn btn--primary">💾 Simpan Tema</button>
+        </div>
+
+        <!-- Visual Tab -->
+        <div class="settings-pane" id="pane-visual">
+          <div class="form-group">
+            <label class="form-label">Posisi Foto Profil (Slot)</label>
+            <div class="slot-selector">
+              <label class="slot-option">
+                <input type="radio" name="visualAvatarSlot" value="0" checked>
+                <span>Slot 1 (Kiri)</span>
+              </label>
+              <label class="slot-option">
+                <input type="radio" name="visualAvatarSlot" value="1">
+                <span>Slot 2</span>
+              </label>
+              <label class="slot-option">
+                <input type="radio" name="visualAvatarSlot" value="2">
+                <span>Slot 3</span>
+              </label>
+              <label class="slot-option">
+                <input type="radio" name="visualAvatarSlot" value="3">
+                <span>Slot 4 (Kanan)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Posisi Y (Foto Kotak): <span id="visualYOffsetVal">210</span>px</label>
+            <input type="range" id="visualYOffset" class="form-range" min="0" max="600" step="10" value="210" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ukuran (Scale): <span id="visualScaleVal">1.0</span>x</label>
+            <input type="range" id="visualScale" class="form-range" min="0.5" max="1.5" step="0.05" value="1.0" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Jarak Antar Kartu: <span id="visualCardGapVal">10</span>px</label>
+            <input type="range" id="visualCardGap" class="form-range" min="0" max="50" step="1" value="10" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gaya Belakang Kartu</label>
+            <select id="visualCardBack" class="form-select">
+              <option value="classic">🔮 Classic (Gold)</option>
+              <option value="mystic">🌙 Mystic (Purple)</option>
+              <option value="void">⚫ Void (Dark)</option>
+              <option value="royal">👑 Royal (Red)</option>
+              <option value="custom">🖼️ Custom Image</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="customCardBackGroup" style="display: none;">
+            <label class="form-label">Upload Custom Image</label>
+            <button id="btnUploadVisualCardBack" class="btn btn--outline btn--sm">📁 Pilih Gambar</button>
+            <span id="visualCustomCardBackName" class="text-muted">Belum dipilih</span>
+            <input type="hidden" id="visualCustomCardBackPath" />
+          </div>
+
+
+
+          <div class="form-group">
+            <label class="form-checkbox">
+              <input type="checkbox" id="visualShowHeader" checked>
+              <span>Tampilkan Judul Tarot</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Teks Judul Tarot</label>
+            <input type="text" id="visualTitleText" class="form-input" placeholder="Tarot Prediction" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Posisi X Judul: <span id="visualTitleXVal">0</span>px</label>
+              <input type="range" id="visualTitleX" class="form-range" min="-300" max="300" step="5" value="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Posisi Y Judul: <span id="visualTitleYVal">0</span>px</label>
+              <input type="range" id="visualTitleY" class="form-range" min="-200" max="200" step="5" value="0" />
+            </div>
+          </div>
+
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">👁️ Visibilitas Layar</h3>
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualShowTheme" checked>
+                <span>Tampilkan Tema Kartu (Percintaan, dll)</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualShowTarget" checked>
+                <span>Tampilkan Info Target Slot</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualShowJoinPopup" checked>
+                <span>Tampilkan Popup Profil Saat Join/Like</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualWidgetMode">
+                <span class="text-gold">Widget Mode (Latar Transparan)</span>
+              </label>
+            </div>
+
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Teks Koin / Mata Uang</label>
+                <input type="text" id="visualCoinText" class="form-input" placeholder="🪙" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Warna Latar Requirement</label>
+                <input type="color" id="visualTargetBadgeColor" class="form-input" value="#f8b500" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Warna Teks Requirement</label>
+                <input type="color" id="visualTargetBadgeTextColor" class="form-input" value="#000000" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Requirement Card 1</label>
+                <input type="text" id="visualValueText1" class="form-input" placeholder="e.g. 10 🪙 or Mawar x1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Requirement Card 2</label>
+                <input type="text" id="visualValueText2" class="form-input" placeholder="e.g. 50 🪙 or Rose x1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Requirement Card 3</label>
+                <input type="text" id="visualValueText3" class="form-input" placeholder="e.g. FOLLOW" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Requirement Card 4</label>
+                <input type="text" id="visualValueText4" class="form-input" placeholder="e.g. SHARE" />
+              </div>
+            </div>
+
+            <div class="settings-group mb-6">
+              <h3 class="settings-group-title">🖼️ Background Utama</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Warna Background Utama</label>
+                  <input type="color" id="visualMainBgColor" class="form-input" value="#000000" style="padding: 0; min-height: 38px; cursor: pointer;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Background Image Utama</label>
+                  <button id="btnUploadMainBg" class="btn btn--outline btn--sm">📁 Pilih Gambar</button>
+                  <button id="btnClearMainBg" class="btn-icon-sm hidden" style="margin-left: 8px;">✖</button>
+                  <span id="visualMainBgName" class="text-muted" style="display: block; margin-top: 5px;">Belum dipilih</span>
+                  <input type="hidden" id="visualMainBgImg" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Posisi X (Foto Lingkaran): <span id="visualPopupXVal">0</span>px</label>
+                <input type="range" id="visualPopupX" class="form-range" min="-500" max="500" step="5" value="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Posisi Y (Foto Lingkaran): <span id="visualPopupYVal">100</span>px</label>
+                <input type="range" id="visualPopupY" class="form-range" min="0" max="800" step="5" value="100" />
+              </div>
+            </div>
+
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">🔔 Kustomisasi Alert</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Warna Teks</label>
+                <input type="color" id="visualAlertTextColor" class="form-input" value="#e8e8f4" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Warna Background</label>
+                <input type="color" id="visualAlertBgColor" class="form-input" value="#0d0d28" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+            </div>
+            
+            <div class="form-group mt-2">
+              <label class="form-label">Background Image Alert (Opsional)</label>
+              <button id="btnUploadAlertBg" class="btn btn--outline btn--sm">📁 Pilih Gambar</button>
+              <button id="btnClearAlertBg" class="btn-icon-sm hidden" style="margin-left: 8px;">✖</button>
+              <span id="visualAlertBgName" class="text-muted" style="display: block; margin-top: 5px;">Belum dipilih</span>
+              <input type="hidden" id="visualAlertBgImg" />
+            </div>
+            <div class="form-group mt-2">
+              <label class="form-label">Skala Alert: <span id="visualAlertScaleVal">1.0</span>x</label>
+              <input type="range" id="visualAlertScale" class="form-range" min="0.5" max="2.0" step="0.1" value="1.0" />
+            </div>
+          </div>
+
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">📋 Queue (Antrian) & Marquee</h3>
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualShowQueue" checked>
+                <span>Tampilkan Antrian Tarot</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Posisi Antrian</label>
+              <select id="visualQueuePosition" class="form-select">
+                <option value="bottom-right">Kanan Bawah</option>
+                <option value="bottom-left">Kiri Bawah</option>
+                <option value="top-right">Kanan Atas</option>
+                <option value="top-left">Kiri Atas</option>
+                <option value="free">Bebas (Custom)</option>
+              </select>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Teks Antrian</label>
+                <input type="text" id="visualQueueText" class="form-input" placeholder="📋 Antrian" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Warna Teks Antrian (Header)</label>
+                <input type="color" id="visualQueueColor" class="form-input" value="#e2b04a" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Warna Teks Item Antrian</label>
+                <input type="color" id="visualQueueItemTextColor" class="form-input" value="#ffffff" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+            </div>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Warna Latar Kontainer</label>
+                <input type="color" id="visualQueueContainerBgColor" class="form-input" value="#000000" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Transparansi Kontainer: <span id="visualQueueContainerOpacityVal">0.3</span></label>
+                <input type="range" id="visualQueueContainerOpacity" class="form-range" min="0" max="1" step="0.05" value="0.3" />
+              </div>
+            </div>
+            
+            <div class="form-grid" id="visualQueueFreePos" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Posisi X: <span id="visualQueueXVal">0</span>px</label>
+                <input type="range" id="visualQueueX" class="form-range" min="-1000" max="1000" step="10" value="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Posisi Y: <span id="visualQueueYVal">0</span>px</label>
+                <input type="range" id="visualQueueY" class="form-range" min="-1000" max="1000" step="10" value="0" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Skala Antrian: <span id="visualQueueScaleVal">1.0</span>x</label>
+              <input type="range" id="visualQueueScale" class="form-range" min="0.5" max="2.0" step="0.1" value="1.0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Jarak Antar Item: <span id="visualQueueGapVal">10</span>px</label>
+              <input type="range" id="visualQueueGap" class="form-range" min="0" max="30" step="2" value="10" />
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Warna Background Queue</label>
+                <input type="color" id="visualQueueBgColor" class="form-input" value="#000000" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Opasitas BG: <span id="visualQueueOpacityVal">0.3</span></label>
+                <input type="range" id="visualQueueOpacity" class="form-range" min="0" max="1" step="0.1" value="0.3" />
+              </div>
+            </div>
+
+            <hr class="form-divider mb-4 mt-4" style="border: 0; border-top: 1px dashed rgba(255,255,255,0.2);" />
+
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" id="visualShowMarquee">
+                <span>Tampilkan Marquee (Running Text)</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teks Marquee</label>
+              <input type="text" id="visualMarqueeText" class="form-input" placeholder="Selamat datang di Live Tarot!" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Kecepatan Marquee: <span id="visualMarqueeSpeedVal">15</span>s</label>
+                <input type="range" id="visualMarqueeSpeed" class="form-range" min="3" max="50" step="1" value="15" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Posisi Y Marquee: <span id="visualMarqueeYVal">0</span>px</label>
+                <input type="range" id="visualMarqueeY" class="form-range" min="0" max="800" step="5" value="0" />
+              </div>
+              <div class="form-group">
+                 <label class="form-label">Warna Teks Marquee</label>
+                 <input type="color" id="visualMarqueeColor" class="form-input" value="#ffffff" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Warna Background Marquee</label>
+                <input type="color" id="visualMarqueeBgColor" class="form-input" value="#000000" style="padding: 0; min-height: 38px; cursor: pointer;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Opasitas Background: <span id="visualMarqueeOpacityVal">0.3</span></label>
+                <input type="range" id="visualMarqueeOpacity" class="form-range" min="0" max="1" step="0.05" value="0.3" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnSaveVisual" class="btn btn--primary">💾 Simpan Visual</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Tab -->
+        <div class="settings-pane" id="pane-cards">
+          <div class="settings-group mb-4" style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px;">
+            <h3 class="settings-group-title" style="margin-bottom: 8px; font-size: 14px; text-transform: uppercase;">📊 Ringkasan Kartu</h3>
+            <div id="cardOverview" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 13px;">
+              <div style="grid-column: span 2;">Total Kartu: <strong id="overviewTotal" style="color: var(--primary-color);">0</strong></div>
+              <div>💕 <span id="lblPercintaan">Percintaan</span>: <strong id="overviewPercintaan">0</strong></div>
+              <div>❤️ <span id="lblPerasaan">Perasaan</span>: <strong id="overviewPerasaan">0</strong></div>
+              <div>⚡ <span id="lblHambatan">Hambatan</span>: <strong id="overviewHambatan">0</strong></div>
+              <div>💑 <span id="lblJodoh">Jodoh</span>: <strong id="overviewJodoh">0</strong></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group form-group--flex">
+              <input type="text" id="cardName" class="form-input" placeholder="Nama Kartu" />
+            </div>
+            <div class="form-group form-group--flex">
+              <select id="cardCategory" class="form-select">
+                <option value="percintaan">💕 Percintaan</option>
+                <option value="perasaan">❤️ Perasaan</option>
+                <option value="hambatan">⚡ Hambatan</option>
+                <option value="jodoh">💑 Jodoh</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <textarea id="cardMeaning" class="form-textarea" rows="3" placeholder="Arti kartu..."></textarea>
+          </div>
+          <div class="form-group">
+            <button id="btnUploadCardImage" class="btn btn--outline btn--sm">📁 Gambar Kartu</button>
+            <span id="cardImageName" class="text-muted">Belum dipilih</span>
+            <input type="hidden" id="cardImagePath" />
+            <input type="hidden" id="cardId" />
+          </div>
+          <div class="form-actions-row">
+            <button id="btnAddCard" class="btn btn--primary">➕ Tambah Kartu</button>
+            <button id="btnCancelCardEdit" class="btn btn--outline hidden">✖ Batal</button>
+          </div>
+          <div class="crud-list-header" style="margin-top: 24px; margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
+            <input type="text" id="cardSearch" class="form-input" style="flex: 1;" placeholder="🔍 Cari nama atau arti kartu..." />
+            <button id="btnDeleteAllCards" class="btn btn--danger btn--sm" style="white-space: nowrap;" title="Hapus seluruh database kartu">🗑️ Hapus Semua</button>
+          </div>
+          <div id="cardList" class="crud-list"></div>
+        </div>
+
+        <!-- Templates Tab -->
+        <div class="settings-pane" id="pane-templates">
+          <div class="form-group">
+            <label class="form-label">Tipe Event</label>
+            <select id="templateEvent" class="form-select">
+              <option value="gift_tarot">🎁 Gift Tarot</option>
+              <option value="card_reveal_1">🃏 Reveal Kartu 1</option>
+              <option value="card_reveal_2">🃏 Reveal Kartu 2</option>
+              <option value="card_reveal_3">🃏 Reveal Kartu 3</option>
+              <option value="card_reveal_4">🃏 Reveal Kartu 4</option>
+              <option value="new_follower">👤 Follower Baru</option>
+              <option value="welcome">👋 Welcome</option>
+              <option value="gift_thanks">🎁 Terima Kasih Gift</option>
+              <option value="idle">💤 Idle (Penghidup Suasana)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="templateText" class="form-textarea" rows="3" placeholder="Halo {username}, aku akan bacakan tarot kamu..."></textarea>
+            <div class="form-hint">Variabel: {username}, {gift_name}, {card_name}, {card_meaning}</div>
+          </div>
+          <div class="form-actions-row">
+            <button id="btnAddTemplate" class="btn btn--primary">➕ Tambah Template</button>
+            <button id="btnCancelTemplateEdit" class="btn btn--outline hidden">✖ Batal</button>
+          </div>
+          <input type="hidden" id="templateId" />
+          <div id="templateList" class="crud-list"></div>
+        </div>
+
+        <!-- Interactions Tab (Buka Kartu) -->
+        <div class="settings-pane" id="pane-interactions">
+          <!-- Card Opening Rules Section -->
+          <div class="settings-group mb-6" style="background: rgba(226,176,74,0.05); border: 1px solid rgba(226,176,74,0.2); padding: 16px; border-radius: 12px;">
+            <h3 class="settings-group-title" style="color: var(--accent-gold);">📜 Aturan Koin ke Kartu</h3>
+            <p class="form-hint mb-4">Tentukan berapa kartu yang terbuka berdasarkan total koin (Gift x Combo). Sistem akan menghitung jumlah sesi paling efisien secara otomatis.</p>
+            
+            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: flex-end;">
+              <div class="form-group mb-0">
+                <label class="form-label">Minimal Koin</label>
+                <input type="number" id="ruleMinCoins" class="form-input" placeholder="Misal: 30" min="1" />
+              </div>
+              <div class="form-group mb-0">
+                <label class="form-label">Jumlah Kartu</label>
+                <select id="ruleCardCount" class="form-select">
+                  <option value="1">🃏 1 Kartu</option>
+                  <option value="2">🃏 2 Kartu</option>
+                  <option value="3">🃏 3 Kartu</option>
+                  <option value="4">🃏 4 Kartu</option>
+                </select>
+              </div>
+              <button id="btnAddRule" class="btn btn--primary" style="height: 38px;">➕ Tambah</button>
+            </div>
+
+            <div id="ruleList" class="crud-list mt-4" style="max-height: 200px; overflow-y: auto;">
+              <!-- Rules will be listed here -->
+            </div>
+            
+            <div class="info-box mt-3" style="background: rgba(226,176,74,0.1); border-left: 3px solid var(--accent-gold); font-size: 0.8rem; color: #ccc;">
+              <strong>Info:</strong> Jika user mengirim 100 koin dan Anda punya aturan "30 Koin = 4 Kartu", sistem akan membuka 3 sesi (12 kartu) dan sisa 10 koin akan diproses dengan aturan di bawahnya.
+            </div>
+          </div>
+
+          <!-- Gift Mapping Section (Legacy/Specific) -->
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">🎁 Respon Spesifik Gift</h3>
+            <p class="form-hint mb-3">Gunakan ini untuk memberi <strong>Respon TTS / Alert Khusus</strong> pada gift tertentu. Jumlah kartu akan tetap mengikuti Aturan Koin di atas.</p>
+            <div class="form-row">
+              <div class="form-group form-group--flex">
+                <input type="text" id="giftName" class="form-input" placeholder="Nama Gift (Rose, TikTok, dll)" />
+              </div>
+              <div class="form-group form-group--sm">
+                <input type="number" id="giftCoins" class="form-input" placeholder="Coins" value="1" min="1" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Aksi</label>
+              <select id="giftAction" class="form-select">
+                <option value="tarot_single">🃏 Buka 1 Kartu</option>
+                <option value="tarot_double">🃏 Buka 2 Kartu</option>
+                <option value="tarot_triple">🃏 Buka 3 Kartu</option>
+                <option value="tarot_full">🃏 Buka Semua Kartu</option>
+              </select>
+            </div>
+            <button id="btnAddGift" class="btn btn--primary btn--full mb-4">➕ Tambah Gift</button>
+            <div id="giftList" class="crud-list"></div>
+          </div>
+
+          <hr class="form-divider mb-6" />
+
+          <!-- Social Events Section -->
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">👤 Follow & 📢 Share</h3>
+            <div class="settings-grid">
+              <div class="form-group">
+                <label class="form-label">Aksi Saat Follow</label>
+                <select id="triggerFollowAction" class="form-select">
+                  <option value="none">❌ Tidak Ada</option>
+                  <option value="tarot_single">🃏 Buka 1 Kartu</option>
+                  <option value="tarot_double">🃏 Buka 2 Kartu</option>
+                  <option value="tarot_triple">🃏 Buka 3 Kartu</option>
+                  <option value="tarot_full">🃏 Buka Semua Kartu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aksi Saat Share</label>
+                <select id="triggerShareAction" class="form-select">
+                  <option value="none">❌ Tidak Ada</option>
+                  <option value="tarot_single">🃏 Buka 1 Kartu</option>
+                  <option value="tarot_double">🃏 Buka 2 Kartu</option>
+                  <option value="tarot_triple">🃏 Buka 3 Kartu</option>
+                  <option value="tarot_full">🃏 Buka Semua Kartu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <hr class="form-divider mb-6" />
+
+          <!-- Spam Comment Section -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">💬 Spam Komentar & Like</h3>
+            <div class="form-row">
+              <div class="form-group form-group--flex">
+                <label class="form-label">Kata Kunci (Keyword)</label>
+                <input type="text" id="triggerSpamKeyword" class="form-input" placeholder="Misal: 1 atau buka" />
+              </div>
+              <div class="form-group form-group--sm">
+                <label class="form-label">Jumlah</label>
+                <input type="number" id="triggerSpamCount" class="form-input" value="5" min="1" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Aksi Saat Target Tercapai</label>
+              <select id="triggerSpamAction" class="form-select">
+                <option value="none">❌ Tidak Ada</option>
+                <option value="tarot_single">🃏 Buka 1 Kartu</option>
+                <option value="tarot_double">🃏 Buka 2 Kartu</option>
+                <option value="tarot_triple">🃏 Buka 3 Kartu</option>
+                <option value="tarot_full">🃏 Buka Semua Kartu</option>
+              </select>
+            </div>
+            
+            <hr class="form-divider" style="margin: 16px 0; border: 0; border-top: 1px dashed rgba(255,255,255,0.2);" />
+            
+            <div class="form-row">
+              <div class="form-group form-group--flex">
+                <label class="form-label">Jumlah Tap-Tap (Like)</label>
+                <input type="number" id="triggerSpamLikeCount" class="form-input" value="100" min="1" />
+              </div>
+              <div class="form-group form-group--flex">
+                <label class="form-label">Aksi Saat Target Tap-Tap Tercapai</label>
+                <select id="triggerSpamLikeAction" class="form-select">
+                  <option value="none">❌ Tidak Ada</option>
+                  <option value="tarot_single">🃏 Buka 1 Kartu</option>
+                  <option value="tarot_double">🃏 Buka 2 Kartu</option>
+                  <option value="tarot_triple">🃏 Buka 3 Kartu</option>
+                  <option value="tarot_full">🃏 Buka Semua Kartu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions mt-8">
+            <button id="btnSaveInteractions" class="btn btn--primary btn--full">💾 Simpan Semua Setingan Kartu</button>
+          </div>
+        </div>
+
+        <!-- Custom Interactions Tab (NEW) -->
+        <div class="settings-pane" id="pane-custom_interactions">
+          <div class="settings-group mb-6">
+            <h3 class="settings-group-title">🛠️ Konfigurasi Interaksi</h3>
+            <p class="form-hint mb-4">Atur aksi otomatis (TTS, Alert, Media) saat penonton berinteraksi.</p>
+            
+            <!-- Type Selector -->
+            <div class="form-group">
+              <label class="form-label">Tipe Interaksi</label>
+              <select id="customInteractType" class="form-select">
+                <option value="gift">🎁 Gift</option>
+                <option value="follow">👤 Follow</option>
+                <option value="share">📢 Share</option>
+                <option value="comment">💬 Komentar (Keyword)</option>
+                <option value="taptap">🖐️ Tap Tap (Like)</option>
+              </select>
+            </div>
+
+            <!-- Dynamic Form Section -->
+            <div id="customInteractForm" class="interaction-form-box">
+              <!-- Content injected by JS based on selection -->
+            </div>
+
+            <div class="form-actions mt-4">
+              <button id="btnCreateCustomInteract" class="btn btn--primary btn--full">➕ Buat Interaksi</button>
+              <button id="btnCancelCustomInteract" class="btn btn--outline btn--full hidden">✖ Batal Edit</button>
+            </div>
+          </div>
+
+          <hr class="form-divider" />
+          <div id="customInteractList" class="crud-list mt-4">
+            <!-- List injected by JS -->
+          </div>
+        </div>
+
+        <!-- Alert Settings Tab (NEW) -->
+        <div class="settings-pane" id="pane-alert_settings">
+          <div class="settings-group">
+            <h3 class="settings-group-title">🔔 Visibilitas Alert</h3>
+            <p class="form-hint mb-6">Matikan switch jika Anda tidak ingin alert muncul di layar. Interaksi tetap berjalan di background.</p>
+
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <span>🎁 Alert Gift</span>
+                <label class="switch">
+                  <input type="checkbox" id="alertActiveGift" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>👤 Alert Follow</span>
+                <label class="switch">
+                  <input type="checkbox" id="alertActiveFollow" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>📢 Alert Share</span>
+                <label class="switch">
+                  <input type="checkbox" id="alertActiveShare" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>💬 Alert Komentar</span>
+                <label class="switch">
+                  <input type="checkbox" id="alertActiveComment" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <span>🖐️ Alert Tap Tap</span>
+                <label class="switch">
+                  <input type="checkbox" id="alertActiveTaptap" checked>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-actions mt-8">
+              <button id="btnSaveAlertSettings" class="btn btn--primary btn--full">💾 Simpan Status Alert</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sounds Tab -->
+        <div class="settings-pane" id="pane-sounds">
+          <div class="form-group">
+            <label class="form-label">Nama Sound Effect</label>
+            <input type="text" id="soundName" class="form-input" placeholder="Nama efek suara" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event</label>
+            <select id="soundEvent" class="form-select">
+              <option value="gift">🎁 Gift (Umum)</option>
+              <option value="follow">👤 Follow</option>
+              <option value="share">📢 Share</option>
+              <option value="tarot_intro">🃏 Muncul Kartu (Intro Umum)</option>
+              <option value="tarot_intro_1">🃏 Muncul Kartu 1</option>
+              <option value="tarot_intro_2">🃏 Muncul Kartu 2</option>
+              <option value="tarot_intro_3">🃏 Muncul Kartu 3</option>
+              <option value="tarot_intro_4">🃏 Muncul Kartu 4</option>
+              <option value="tarot_reset">🧹 Tutup/Reset Kartu</option>
+              <option value="card_flip">🔄 Buka/Balik Kartu (Umum)</option>
+              <option value="card_flip_1">🔄 Buka Kartu 1</option>
+              <option value="card_flip_2">🔄 Buka Kartu 2</option>
+              <option value="card_flip_3">🔄 Buka Kartu 3</option>
+              <option value="card_flip_4">🔄 Buka Kartu 4</option>
+              <option value="tarot_reveal">✨ Reveal Kartu (Legacy)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button id="btnUploadSound" class="btn btn--outline btn--sm">📁 Pilih Audio</button>
+            <span id="soundFileName" class="text-muted">Belum dipilih</span>
+            <input type="hidden" id="soundFilePath" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Volume: <span id="soundVolVal">1.0</span></label>
+            <input type="range" id="soundVolume" class="form-range" min="0" max="1" step="0.1" value="1" />
+          </div>
+          <button id="btnAddSound" class="btn btn--primary">➕ Tambah Sound</button>
+          <div id="soundList" class="crud-list"></div>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- ═══ ALERT SYSTEM ═══ -->
+
+
+</body>
+</html>

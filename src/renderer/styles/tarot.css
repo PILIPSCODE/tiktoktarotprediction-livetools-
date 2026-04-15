@@ -1,0 +1,653 @@
+/* ═══════════════════════════════════════════════
+   TAROT CARDS — 4-Card Spread with Flip Animation
+   ═══════════════════════════════════════════════ */
+
+/* ─── Tarot Overlay Header ─── */
+.tarot-header {
+  padding: 40px 20px 20px;
+  text-align: center;
+  z-index: 100;
+  pointer-events: none;
+  flex-shrink: 0;
+  /* Glassmorphism Title Panel */
+  background: linear-gradient(180deg, rgba(13, 13, 40, 0.4) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+
+.tarot-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.8),
+    0 0 15px rgba(226, 176, 74, 0.5);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold-light) 50%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translate(var(--title-x, 0), var(--title-y, 0));
+  display: inline-block;
+  opacity: 1 !important;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  filter: drop-shadow(0 0 5px rgba(226, 176, 74, 0.2));
+}
+
+.tarot-title.hidden {
+  display: none !important;
+}
+
+.tarot-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+
+/* ─── Profile Overlay ─── */
+.tarot-spread-overlays {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--card-gap, 10px);
+  width: 100%;
+  pointer-events: none;
+  flex-shrink: 0;
+  margin-top: var(--avatar-y-offset, 130px);
+  min-height: 80px;
+  transform: scale(var(--avatar-scale, 1));
+  transform-origin: top center;
+}
+
+.tarot-overlay-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 82px;
+  flex-shrink: 0;
+}
+
+.current-user-card {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  /* Removed gap since we are overlaying */
+  box-shadow: none;
+  position: relative;
+  /* For absolute name placement */
+}
+
+.current-user-card__avatar {
+  width: 82px;
+  /* Match slot width exactly */
+  height: 82px;
+  border-radius: 12px;
+  border: 3px solid var(--accent-gold);
+  padding: 2px;
+  background: var(--bg-primary);
+  box-shadow: var(--glow-gold), 0 10px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.current-user-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.current-user-card__info {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  padding: 4px 2px;
+  border-radius: 0 0 10px 10px;
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: 3px;
+  width: auto;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.current-user-card__name {
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  /* Balanced size for overlay */
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px var(--accent-gold), 0 0 15px rgba(0, 0, 0, 0.8);
+  -webkit-text-stroke: 0.2px var(--accent-gold);
+  display: block;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+
+.current-user-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  opacity: 0.5;
+}
+
+/* Card Spread Area handled below */
+
+/* ─── Card Spread Area ─── */
+.tarot-spread {
+  display: flex;
+  justify-content: center;
+  gap: var(--card-gap, 10px);
+  align-items: center;
+  padding: 0;
+  z-index: 50;
+  width: 100%;
+  margin-top: 50px;
+  margin-bottom: auto;
+  transform: scale(var(--spread-scale, 1));
+  transform-origin: top center;
+}
+
+/* ─── Card Slot ─── */
+.tarot-card-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 82px;
+  position: relative;
+}
+
+.tarot-card-label {
+  display: none;
+  /* Hidden as requested */
+}
+
+.tarot-card-price {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: auto;
+  max-width: 95px;
+  min-width: 50px;
+  background: var(--target-badge-bg, linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #fceabb 100%));
+  background-size: 200% 200%;
+  animation: shimmer 3s infinite linear, badge-pulse 2s infinite ease-in-out;
+  color: var(--target-badge-text-color, #000);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+  min-width: 50px;
+}
+
+.tarot-card-price.locked {
+  background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%);
+  animation: none;
+  border-color: #7f8c8d;
+  opacity: 0.7;
+}
+
+.tarot-card-price .price-label {
+  font-size: 0.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: -2px;
+  opacity: 0.8;
+}
+
+.tarot-card-price .price-value {
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.tarot-card-price .price-unit {
+  font-size: 1rem;
+}
+
+.tarot-card-price .price-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.social-triggers {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2px;
+  justify-content: center;
+}
+
+.trigger-icon {
+  font-size: 0.8rem;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+}
+
+.price-value.free {
+  color: #16a34a;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.tarot-card {
+  width: 76px;
+  height: 122px;
+  perspective: 1000px;
+  position: relative;
+  opacity: 0.87;
+  /* Full opacity as requested */
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tarot-card.dealt {
+  transform: translateY(0) scale(1);
+  animation: card-entry-bounce 0.7s var(--ease-spring) forwards;
+}
+
+.tarot-card.flipped {
+  opacity: 1 !important;
+  filter: grayscale(0) !important;
+  box-shadow: var(--glow-gold);
+}
+
+/* Hide floating label when card is revealed */
+.tarot-card.flipped+.card-front-label {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.tarot-card.glowing .tarot-card__inner {
+  animation: card-glow-pulse 2s infinite ease-in-out;
+}
+
+.tarot-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s var(--ease-spring);
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .tarot-card__inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-card__front,
+.tarot-card__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.tarot-card__front {
+  background: var(--gradient-card);
+  border: 2px solid rgba(226, 176, 74, 0.4);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+.card-back-design {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-front-label {
+  position: absolute;
+  bottom: 0px;
+  left: 2px;
+  right: 2px;
+  padding: 4px 2px;
+  /* Smoother padding for flex */
+  background: #0d0d28;
+  /* Solid background - inside a non-transparent sibling */
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 5px var(--accent-gold);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: 1.5px solid var(--accent-gold);
+  z-index: 100;
+  /* Floating above everything */
+  pointer-events: none;
+  border-radius: 0 0 10px 10px;
+  /* Match card bottom rounding */
+  white-space: normal;
+  /* Allow multi-line */
+  overflow-wrap: break-word;
+  /* Break long words */
+  line-height: 1.1;
+  display: grid;
+  place-items: center;
+  /* Vertical and horizontal center */
+  text-align: center;
+  min-height: 32px;
+  /* Default height for 2 lines (1 break) */
+  grid-template-columns: minmax(0, 1fr);
+  /* Force text wrapping inside grid */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.card-back-pattern::before {
+  content: '🔮';
+  font-size: 1.2rem;
+}
+
+/* ─── Card Back Themes ─── */
+.tarot-card.theme-mystic .tarot-card__front {
+  background: linear-gradient(135deg, #2d1b4e 0%, #1a0b2e 100%);
+  border-color: #9d50bb;
+}
+
+.tarot-card.theme-mystic .card-back-pattern::before {
+  content: '🌙';
+}
+
+.tarot-card.theme-void .tarot-card__front {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  border-color: #333;
+}
+
+.tarot-card.theme-void .card-back-pattern::before {
+  content: '⚫';
+}
+
+.tarot-card.theme-royal .tarot-card__front {
+  background: linear-gradient(135deg, #4a0404 0%, #2b0202 100%);
+  border-color: #d4af37;
+}
+
+.tarot-card.theme-royal .card-back-pattern::before {
+  content: '👑';
+}
+
+.tarot-card.theme-custom .tarot-card__front {
+  background-image: var(--custom-card-back, none) !important;
+  background-size: cover;
+  background-position: center;
+}
+
+.tarot-card.theme-custom .card-back-pattern {
+  display: none;
+}
+
+.tarot-card__back {
+  background: #000;
+  border: 2px solid var(--accent-gold);
+  transform: rotateY(180deg);
+  box-shadow: var(--glow-gold);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 2px;
+  background: rgba(0, 0, 0, 0.8);
+  font-family: var(--font-heading);
+  font-size: 0.45rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ─── Overlays & Bottom Info ─── */
+.live-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reading-progress {
+  position: absolute;
+  bottom: 80px;
+  display: none;
+  left: 20px;
+  right: 20px;
+  z-index: 110;
+  background: rgba(15, 15, 30, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-lg);
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  width: 0%;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--accent-gold-light);
+  margin-top: 6px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.queue-info {
+  position: absolute;
+  bottom: 25px;
+  right: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(15px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 0.75rem;
+  border: var(--border-light);
+  z-index: 120;
+}
+
+.queue-info strong {
+  color: var(--accent-gold);
+}
+
+/* ─── Shared Animations ─── */
+@keyframes card-entry-bounce {
+  0% {
+    transform: translateY(100px) rotateX(45deg) scale(0.5);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(-15px) rotateX(-10deg) scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0) rotateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes card-glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(226, 176, 74, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(226, 176, 74, 0.7);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes badge-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(226, 176, 74, 0.6);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* ─── Join & Like Popup ─── */
+.join-like-popup {
+  position: absolute;
+  top: var(--popup-y, 100px);
+  left: calc(50% + var(--popup-x, 0px));
+  transform: translateX(-50%) translateY(-10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.join-like-popup.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.join-like-popup__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-gold);
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(226, 176, 74, 0.6);
+  animation: float-profile-pic 3s ease-in-out infinite;
+  background: rgba(0,0,0,0.8);
+  position: relative;
+}
+
+.join-like-popup__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+@keyframes float-profile-pic {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.join-like-popup__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.join-like-popup__name {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 9px;
+  color: #fff;
+  background: rgba(0,0,0,0.7);
+  padding: 3px 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  margin-top: -8px;
+  z-index: 5;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+}

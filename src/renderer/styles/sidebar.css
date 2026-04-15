@@ -1,0 +1,112 @@
+/* ═══════════════════════════════════════════════
+   SIDEBAR — Event Log
+   ═══════════════════════════════════════════════ */
+
+.event-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+}
+
+.event-log__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.event-log__empty span {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ─── Event Items ─── */
+.event-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  background: var(--bg-glass);
+  border: var(--border-subtle);
+  animation: slideInRight 0.3s var(--ease-spring);
+  transition: background var(--transition-fast);
+}
+
+.event-item:hover {
+  background: var(--bg-glass-hover);
+}
+
+.event-item__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.event-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-item__username {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--accent-gold-light);
+}
+
+.event-item__text {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 1px;
+  word-break: break-word;
+}
+
+.event-item__time {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Event Type Colors */
+.event-item--gift {
+  border-left: 3px solid var(--accent-rose);
+}
+.event-item--gift .event-item__icon { color: var(--accent-rose); }
+
+.event-item--follow {
+  border-left: 3px solid var(--accent-emerald);
+}
+.event-item--follow .event-item__icon { color: var(--accent-emerald); }
+
+.event-item--chat {
+  border-left: 3px solid var(--accent-cyan);
+}
+.event-item--chat .event-item__icon { color: var(--accent-cyan); }
+
+.event-item--member {
+  border-left: 3px solid var(--accent-purple-light);
+}
+.event-item--member .event-item__icon { color: var(--accent-purple-light); }
+
+.event-item--like {
+  border-left: 3px solid var(--accent-rose-light);
+}
+.event-item--like .event-item__icon { color: var(--accent-rose-light); }
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
